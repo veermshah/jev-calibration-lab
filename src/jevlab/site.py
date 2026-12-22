@@ -156,7 +156,9 @@ function renderBoard() {
     `<th data-k="${k}" class="${state.sort === k ? 'sorted' + (state.asc ? ' asc' : '') : ''}">${t}</th>`).join('') + '</tr>';
   const body = rows.map(m => '<tr><td>' + esc(m.arm) + badge(m.arm) + '</td>' + COLS.map(([k, , d]) => {
     const ci = m.ci && m.ci[k] ? `<span class="ci">[${fmt(m.ci[k][0], d)}, ${fmt(m.ci[k][1], d)}]</span>` : '';
-    return `<td>${fmt(m[k], d)}${ci}</td>`; }).join('') + '</tr>').join('');
+    // Sub-millisecond latencies would round to a misleading 0.
+    const v = k.endsWith('_ms') && m[k] > 0 && m[k] < 1 ? '&lt;1' : fmt(m[k], d);
+    return `<td>${v}${ci}</td>`; }).join('') + '</tr>').join('');
   const t = document.getElementById('board');
   t.innerHTML = head + body;
   t.querySelectorAll('th[data-k]').forEach(th => th.onclick = () => {
