@@ -4,6 +4,10 @@
 [![Leaderboard](https://img.shields.io/badge/leaderboard-GitHub%20Pages-2563eb)](https://veermshah.github.io/jev-calibration-lab/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey.svg)](LICENSE)
 
+[![jev-calibration-lab demo](media/demo.gif)](media/demo.mp4)
+
+[Watch the 21-second demo](media/demo.mp4)
+
 An independent calibration benchmark for "System One" decision models. It checks whether the
 probabilities TypeSafe's Jev returns match **human** ground truth, and compares them with Claude
 Haiku 5.5, Claude Sonnet 5.5 and a plain TF-IDF logistic regression on five public, human-labeled
